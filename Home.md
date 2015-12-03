@@ -6,6 +6,9 @@ Examples are made for testing both API's.
 
 ##Introduction
 
+The Framework can be utilized directly by using the test environments, or using the base classes for JUnit.
+
+
 ##Documentation
 
 * ###Defining Input
