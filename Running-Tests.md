@@ -17,7 +17,7 @@ class Test extends StreamTestBase {
 ```
 Alternatively tests can be defined like this:
 ``` java
-  @org.junit.Test
+@org.junit.Test
     public myTest() {
         DataSet<Integer> dataSet = createTestDataSet(asList(1,2,3))
             .map((MapFunction<Integer,Integer>) (value) -> {return value + 1});
@@ -26,7 +26,6 @@ Alternatively tests can be defined like this:
             new ExpectedOutput<Integer>().expectAll(asList(2,3,4))
 
         dataSet.output(createTestOutputFormat(expectedOutput));
-    }
 }
 ```
 Flinkspector will try to execute the test execution environment automatically. 
