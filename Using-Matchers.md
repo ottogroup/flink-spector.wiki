@@ -37,5 +37,31 @@ If you have a simple test case where you wan't to check if the output contains a
 The full documentation of this matcher can be found here: [ExpectedOutput matcher](ExpectedOutput-Matcher).
 
 ##Applying matchers to tuple values
-
+If you're testing data flows producing long tuples. Or you wan't to apply matchers to single values in your output, utilize `AssertBlock`:
+```java
+OutputMatcher<Tuple2<String, Integer>> matcher =
+//name the values in your tuple with keys:
+new AssertBlock<Tuple2<String, Integer>>("name", "value")
+//add an assertion using a value and hamcrest matchers
+	.assertThat("name", isA(String.class))
+	.assertThat("value", lessThan(5))
+	.anyOfThem().onEachRecord();
+```
+The full documentation of this matcher can be found here: [AssertBlock matcher](AssertBlock-Matcher).
 ##Combining matchers
+`ExpectedOutput` and `AssertBlock` both produce a hamcrest matcher, so you can utilize the whole hamcrest library to combine these matchers with another:
+```java
+import static org.hamcrest.Matchers.*;
+//...
+ExpectedOutput<Tuple2<String, Integer>> output = ExpectedOutput
+		.create(Tuple2.of("test", 1))
+		.expect(Tuple2.of("why", 2))
+		.expect(Tuple2.of("not", 3));
+
+OutputMatcher<Tuple2<String, Integer>> matcher =
+		new AssertBlock<Tuple2<String, Integer>>("name", "value")
+				.assertThat("name", isA(String.class))
+				.assertThat("value", lessThan(5))
+				.onEachRecord();
+assertStream(dataStream, allOf(output, hasItem(Tuple2("why",2)), matcher));
+```
