@@ -6,13 +6,13 @@ So there's no separate documentation for testing these API's.
 The chapter on input describes how to define *timed* input for streaming data flows.  
 Examples are made for both API's.
 
-###Defining Input
+* ###Defining Input
 
-###Using Matchers
+* ###Using Matchers
 
-###Running Tests
+* ###Running Tests
 
-###Input Output Translation
+* ###Input Output Translation
 
-###Expanding the Framework
+* ###Expanding the Framework
 
