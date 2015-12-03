@@ -7,6 +7,38 @@ Examples are made for testing both API's.
 ##Introduction
 
 The Framework can be utilized directly by using the test environments, or using the base classes for JUnit.
+```java
+DataSetTestEnvironment env = 
+		DataSetTestEnvironment.createTestEnvironment(1)
+
+DataSet<Integer> dataSet = env.fromElements(1, 2, 3, 4, 5)
+
+ExpectedOutput<Integer> expectedOutput = 
+            new ExpectedOutput<Integer>().expectAll(asList(2,3,4))
+
+OutputFormat<Integer> outputFormat = 
+		env.createTestOutputFormat(new HamcrestVerifier(expectedOutput)))
+dataSet.output(outputFormat)
+env.executeTest()
+
+```
+Using one of the test bases for JUnit is easier and better readable: 
+```java
+class Test extends TestBase {
+
+    @org.junit.Test
+    public myTest() {
+        DataSet<Integer> dataSet = createTestDataSet(asList(1,2,3))
+            .map((MapFunction<Integer,Integer>) (value) -> {return value + 1});
+
+        ExpectedOutput<Integer> expectedOutput = 
+            new ExpectedOutput<Integer>().expectAll(asList(2,3,4))
+
+        assertDataSet(dataSet, expectedOutput);
+    }
+
+}
+```
 
 
 ##Documentation
