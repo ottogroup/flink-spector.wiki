@@ -13,7 +13,7 @@ Input<Tuple2<String,Integer>> input = InputBuilder
 ```
 * `.startWith(record)` provides you with an instance of `InputBuilder` that has the generic type of the passed *record*.  
 * `.emit(record)` adds a record to the list of input.  
-* `.repeatAll(int times)` repeats all records a number of times, added to the input up to this point.  
+* `.repeatAll(int times)` repeats all records, added to the input up to this point, a number of times.  
 * `.emit(record, int times)` adds the record a number of times to the end of the input.  
 
 The `Input` object can then be used to produce a `DataSet` or `DataStream`:
@@ -57,4 +57,19 @@ EventTimeInput<Tuple2<Integer, String>> etInput =
 
 * `.emit(record, TimeSpan span, int times)` adds the record a number of times to the end of the input. With the `TimeSpan` between each repetition. 
 
-* `.repeatAll(int, TimeSpan span)` repeats all records a number of times, added to the input up to this point. `TimeSpan` defines the gap between each repetition of the whole input. The relative time span between the records already defined will be kept.
+* `.repeatAll(int, TimeSpan span)` repeats all records, added to the input up to this point, a number of times. `TimeSpan` defines the gap between each repetition of the whole input. The relative time span between the records already defined will be kept.
+
+`EventTimeInput` is used in the same way `Input` is used:
+```java
+DataStream<Tuple2<String,Integer>> dataStream = createTestDataStream(etInput);
+```
+Fluent definition of a `DataStream` with event time:
+```java
+DataStream<Tuple2<Integer, String>> testStream =
+		createTimedTestStreamWith(Tuple2.of(1, "fritz"))
+			.emit(Tuple2.of(1, "hans"), after(15, seconds))
+			.emit(Tuple2.of(1, "heidi"), before(5, seconds))
+			.emit(Tuple2.of(3, "peter"), after(20, seconds), times(10))
+			.repeatAll(after(10, seconds), times(1))
+			.close();
+```
