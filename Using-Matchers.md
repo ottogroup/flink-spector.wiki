@@ -35,7 +35,7 @@ If you have a simple test case where you wan't to check if the output contains a
 		output.refine().only();
 ```
 The full documentation of this matcher can be found here: [ExpectedOutput matcher](ExpectedOutput-Matcher).
-If you're output is not having tuple form but you like to use this matcher check out: [Input Output Translation](). 
+If you're output is not having tuple form but you like to use this matcher check out: [input output translation](). 
 
 ##Applying matchers to tuple values
 If you're testing data flows producing long tuples. Or you wan't to apply matchers to single values in your output, utilize `AssertBlock`:
