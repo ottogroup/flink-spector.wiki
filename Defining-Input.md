@@ -1,6 +1,6 @@
 #Defining Input
 
-The shortest way of getting a `DataSet` or `DataStream` is to pass a `Collection` of your input records:
+The shortest way of getting a `DataSet` or `DataStream` is to pass a `Collection` of input records:
 ```java
 import static java.util.Arrays.asList;
 ...
