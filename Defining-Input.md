@@ -4,7 +4,8 @@ The shortest way of getting a `DataSet` or `DataStream` is to pass a `Collection
 ```java
 import static java.util.Arrays.asList;
 ...
-DataSet<String> dataSet = createTestDataSet(asList("fritz", "peter", "hans"));
+DataSet<String> dataSet = 
+			createTestDataSet(asList("fritz", "peter", "hans"));
 DataStream<String> dataStream =
 			createTestDataStream(asList("fritz", "peter", "hans"));
 ```
