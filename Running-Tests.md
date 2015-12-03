@@ -1,4 +1,4 @@
-Setting up Tests with Flinkspector using one of the `JUnit` test bases is easy:
+Setting up Tests with Flinkspector using `TestBase` or `StreamTestBase` bases is easy:
 ```java
 class Test extends StreamTestBase {
 
@@ -28,7 +28,7 @@ Alternatively tests can be defined like this:
         dataSet.output(createTestOutputFormat(expectedOutput));
 }
 ```
-Flinkspector will try to execute the test execution environment automatically. 
+Flinkspector will execute the test environment automatically. 
 
 ##Finishing tests early
 Test will run with a default timeout of 4 seconds. If the timeout has expired the framework checks whether the
@@ -52,7 +52,7 @@ TestSink<Integer> sink =
 		createTestSink(greaterThan(3), FinishAtMatch.of(is(1)));
                                  
 TestOutputFormat<Integer> outputformat = 
-		createTestOutputFormat(lessThan(2),FinishAtCount.of(3)),
+		createTestOutputFormat(lessThan(2),FinishAtCount.of(3));
                                                           
 ```
 
