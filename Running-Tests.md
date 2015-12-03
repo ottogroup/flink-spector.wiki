@@ -15,7 +15,7 @@ class Test extends StreamTestBase {
 
 }
 ```
-Alternatively tests can be defined like this:
+Alternatively tests can be set up like this:
 ``` java
 @org.junit.Test
     public myTest() {
