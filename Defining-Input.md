@@ -9,7 +9,7 @@ DataSet<String> dataSet =
 DataStream<String> dataStream =
 			createTestDataStream(asList("fritz", "peter", "hans"));
 ```
-##Input Builder
+## Using InputBuilder.
 To create `Input` for your tests you can use the [`InputBuilder`](/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/input/InputBuilder.java):
 
 ```java
@@ -45,7 +45,7 @@ DataSet<Tuple2<String,Integer>> dataStream =
 ```  
 Note: that you have to call `.close();` at the end to convert the `InputBuilder` into a `DataSet`.
 
-##Event Time Input Builder
+##Using EventTimeInputBuilder
 
 To provide the possibility to test streaming data flows that use windowing the framework sets the `TimeCharacteristic` to `EventTime`. The `ParallelFromStreamRecordsFunction` used in the background emits a `DataStream` with timestamps and watermarks in order to test long running windows in the matter of a few seconds. 
 
