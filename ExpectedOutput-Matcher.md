@@ -21,7 +21,7 @@ expectedOutput.refine().inOrder(strict).all();
 * `.inOrder(strict).all()` only matches if all specified records are in a strict order with no other records between them. 
 * `.inOrder(nonStrict).all()` matches if all specified records are in order, allowing for other records in between and duplicates.
 
-Besides `.all()` you can also only enforce order for a part of the collection:
+Besides `.all()` you can also only enforce order for only a part of the collection:
 ```java
 expectedOutput.refine().inOrder(nonStrict).from(3);
 ```
