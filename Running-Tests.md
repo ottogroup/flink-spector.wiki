@@ -31,7 +31,7 @@ Alternatively tests can be defined like this:
 ```
 Flinkspector will try to execute the test execution environment automatically. 
 
-##Finishing Tests early.
+##Finishing tests early
 Test will run with a default timeout of 4 seconds. If the timeout has expired the framework checks whether the
 Matchers have been fulfilled. If not you will get an according exception. Change the timeout with `.setTimeout(long interval)`, interval in milliseconds.
 
