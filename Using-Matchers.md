@@ -1,5 +1,3 @@
-#Using Matchers
-
 Flinkspector uses the `Matcher` interface from [hamcrest](http://hamcrest.org/). All Matchers provided by the framework implement `Matcher<Iterable<OUT>>` where `OUT` is the type of output records the data flow under test is producing. You can plugin any hamcrest matcher working with `Iterable<OUT>`: 
 ```java
 import static org.hamcrest.Matchers.*;
