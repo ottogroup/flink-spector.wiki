@@ -32,7 +32,7 @@ Flinkspector will execute the test environment automatically.
 
 ##Finishing tests early
 Test will run with a default timeout of 4 seconds. If the timeout has expired the framework checks whether the
-Matchers have been fulfilled. If not you will get an according exception. Change the timeout with `.setTimeout(long interval)`, interval in milliseconds.
+Matchers have been fulfilled. If not you will get an according exception. Change the timeout with `.setTimeout(long interval)` interval in milliseconds.
 
 For each `.assertStream()` or `.asserDataSet()` you use, you can set a `VerifyFinishedTrigger`:
 ```java
