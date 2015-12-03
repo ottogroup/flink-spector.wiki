@@ -25,7 +25,7 @@ In the background the framework also creates a `TestOutputFormat` or `TestSink` 
 but tests become easier to read using the assert statements.
 
 ##Defining a set of expected records.
-If you have a simple test case where you wan't to check if the output contains a set of records, the best way is to use `ExpectedOutput`:
+If you have a simple test case where you wan't to check if the output contains a collection of records, the best way is to use `ExpectedOutput`:
 ```java
 	ExpectedOutput<Tuple2<String, Integer>> output = ExpectedOutput
 				.create(Tuple2.of("test", 1))
