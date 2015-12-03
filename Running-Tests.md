@@ -52,7 +52,7 @@ TestSink<Integer> sink =
 		createTestSink(greaterThan(3), FinishAtMatch.of(is(1)));
                                  
 TestOutputFormat<Integer> outputformat = 
-		createTestOutputFormat(lessThan(2),FinishAtCount.of(3));
+		createTestOutputFormat(lessThan(2), FinishAtCount.of(3));
                                                           
 ```
 
