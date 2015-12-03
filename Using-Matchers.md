@@ -34,7 +34,7 @@ If you have a simple test case where you wan't to check if the output contains a
 		// refine your expectations by adding requirements
 		output.refine().only();
 ```
-The full documentation of this matcher can be found here: [ExpectedOutput](wiki/ExpectedOutput-Matcher).
+The full documentation of this matcher can be found here: [ExpectedOutput](ExpectedOutput-Matcher).
 
 ##Applying matchers to tuple values.
 
