@@ -1,9 +1,7 @@
-#Defining Input
-
 The shortest way of getting a `DataSet` or `DataStream` is to pass a `Collection` of input records:
 ```java
 import static java.util.Arrays.asList;
-...
+//...
 DataSet<String> dataSet = 
 			createTestDataSet(asList("fritz", "peter", "hans"));
 DataStream<String> dataStream =
