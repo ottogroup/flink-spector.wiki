@@ -15,7 +15,7 @@ DataSet<Integer> dataSet = env.fromElements(1, 2, 3, 4, 5)
 		.map((MapFunction<Integer,Integer>) (value) -> {return value + 1});
 
 ExpectedOutput<Integer> expectedOutput = 
-            new ExpectedOutput<Integer>().expectAll(asList(2,3,4))
+		new ExpectedOutput<Integer>().expectAll(asList(2,3,4))
 
 OutputFormat<Integer> outputFormat = 
 		env.createTestOutputFormat(new HamcrestVerifier(expectedOutput)))
