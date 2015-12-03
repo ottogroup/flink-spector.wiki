@@ -6,7 +6,7 @@ Examples are made for testing both API's.
 
 ##Introduction
 
-The Framework can be utilized directly by using the test environments, or using the base classes for JUnit.
+The Framework can be utilized directly by using the test environments, or the base classes for JUnit.
 ```java
 DataSetTestEnvironment env = 
 		DataSetTestEnvironment.createTestEnvironment(1)
