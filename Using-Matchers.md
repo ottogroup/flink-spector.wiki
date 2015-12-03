@@ -22,7 +22,7 @@ assertDataSet(dataSet, hasItem(Tuple2.of("value","key")));
 assertDataStream(dataStream, hasItem(Tuple2.of("value","key")));
 ```
 In the background the framework also creates a `TestOutputFormat` or `TestSink` and adds it to the data flow,
-but tests are easier to read using the assert statements.
+but tests become easier to read using the assert statements.
 
 ##List Matcher
 
