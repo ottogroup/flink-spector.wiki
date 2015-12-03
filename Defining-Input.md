@@ -12,9 +12,9 @@ Input<Tuple2<String,Integer>> input = InputBuilder
 			.emit(Tuple2.of("four",3),times(3));
 ```
 * `.startWith(record)` provides you with an instance of `InputBuilder` that has the generic type of the passed *record*.  
-* `.emit(record)` adds a *record* to the list of input.  
-* `.repeatAll(int times)` repeats all *records* a number of times, added to the input up to this point.  
-* `.emit(record, int times)` adds the *record* a number of times to the end of the input.  
+* `.emit(record)` adds a record to the list of input.  
+* `.repeatAll(int times)` repeats all records a number of times, added to the input up to this point.  
+* `.emit(record, int times)` adds the record a number of times to the end of the input.  
 
 The `Input` object can then be used to produce a `DataSet` or `DataStream`:
 ```java
@@ -25,7 +25,8 @@ DataStream<Tuple2<String,Integer>> dataStream = createTestDataStream(input);
 If you're using a Base for JUnit, you can create a `DataSet` \ `DataStream` in one step with a more fluent way by using `.createTestDataSetWith(record)` or `.createTestDataStreamWith(record)`:
 
 ```java
-DataSet<Tuple2<String,Integer>> dataStream = createTestDataSetWith(Tuple2.of("one",1))
+DataSet<Tuple2<String,Integer>> dataStream = 
+			createTestDataSetWith(Tuple2.of("one",1))
 				.emit(Tuple2.of("two",2))
 				.emit(Tuple2.of("three",3))
 				.repeatAll(times(2))
@@ -35,25 +36,25 @@ DataSet<Tuple2<String,Integer>> dataStream = createTestDataSetWith(Tuple2.of("on
 ```  
 Note: that you have to call `.close();` at the end to convert the `InputBuilder` into a `DataSet`.
 
-##EventTimeInputBuilder
+##Event Time Input Builder
 
-To provide the possibility to test streaming data flows that use windowing the framework sets the `TimeCharacteristic` to `EventTime`. The `ParallelFromStreamRecordsFunction` used in the background emits a `DataStream` with timestamps and watermarks in order to test long running windows in a few seconds. 
+To provide the possibility to test streaming data flows that use windowing the framework sets the `TimeCharacteristic` to `EventTime`. The `ParallelFromStreamRecordsFunction` used in the background emits a `DataStream` with timestamps and watermarks in order to test long running windows in the matter of a few seconds. 
 
 To use this feature create `EventTimeInput` using the [`EventTimeInputBuilder`](/ottogroup/flink-spector/blob/master/flinkspector-datastream/src/main/java/org/flinkspector/datastream/input/EventTimeInputBuilder.java):
 ```java
 EventTimeInput<Tuple2<Integer, String>> etInput =
-				EventTimeInputBuilder.startWith(Tuple2.of(1, "fritz"))
-						.emit(Tuple2.of(1, "hans"), after(15, seconds))
-						.emit(Tuple2.of(1, "heidi"), before(5, seconds))
-						.emit(Tuple2.of(3, "peter"), after(20, seconds), times(10))
-						.repeatAll(after(10, seconds), times(1))
-						.close();
+		EventTimeInputBuilder.startWith(Tuple2.of(1, "fritz"))
+				.emit(Tuple2.of(1, "hans"), after(15, seconds))
+				.emit(Tuple2.of(1, "heidi"), before(5, seconds))
+				.emit(Tuple2.of(3, "peter"), after(20, seconds), times(10))
+				.repeatAll(after(10, seconds), times(1))
+				.close();
 
 ```
-* `.startWith(record)` provides you with an instance of `EventTimeInputBuilder` that has the generic type of the passed *record*.
+* `.startWith(record)` provides you with an instance of `EventTimeInputBuilder` that has the generic type of the passed record.
 
-* `.emit(record, TimeSpan span)` adds a *record* to the list of input with a time gap between the previous *record* and this *record*, represented by `TimeSpan`. You can use `After` and `Before` where `Before` subtracts from the timestamp the previous *record* has. The records will be emitted in the order they're added to the input. **Using `Before` will create Input with not continuously rising timestamps**. How ever the framework will calculate and emit ideal watermarks in this case. 
+* `.emit(record, TimeSpan span)` adds a record to the list of input with a time gap between the previous record and this record, represented by `TimeSpan`. You can use `After` and `Before` where `Before` subtracts from the timestamp the previous record has. The records will be emitted in the order they're added to the input. **Using `Before` will create input with not continuously rising timestamps**. However the framework will calculate and emit ideal watermarks in this case. 
 
-* `.emit(record, TimeSpan span, int times)` adds the *record* a number of times to the end of the input. 
+* `.emit(record, TimeSpan span, int times)` adds the record a number of times to the end of the input. With the `TimeSpan` between each repetition. 
 
-* `.repeatAll(int, TimeSpan span)` repeats all *records* a number of times, added to the input up to this point.   
+* `.repeatAll(int, TimeSpan span)` repeats all records a number of times, added to the input up to this point. `TimeSpan` defines the gap between each repetition of the whole input. The relative time span between the records already defined will be kept.
