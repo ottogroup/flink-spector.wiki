@@ -24,8 +24,18 @@ assertDataStream(dataStream, hasItem(Tuple2.of("value","key")));
 In the background the framework also creates a `TestOutputFormat` or `TestSink` and adds it to the data flow,
 but tests become easier to read using the assert statements.
 
-##Matching the output records directly.
+##Defining a set of expected records.
+If you have a simple test case where you wan't to check if the output contains a set of records, the best way is to use `ExpectedOutput`:
+```java
+	ExpectedOutput<Tuple2<String, Integer>> output = ExpectedOutput
+				.create(Tuple2.of("test", 1))
+				.expect(Tuple2.of("why", 2))
+				.expect(Tuple2.of("not", 3));
+		// refine your expectations by adding requirements
+		output.refine().only();
+```
+The full documentation of this matcher can be found here: [ExpectedOutput](wiki/ExpectedOutput-Matcher).
 
-##Applying matchers
+##Applying matchers to tuple values.
 
 ##Combining matcher 
