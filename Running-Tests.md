@@ -40,7 +40,8 @@ assertDataSet(dataSet, matcher, FinishAtCount.of(3));
 assertStream(dataStream, matcher, FinishAtMatch.of(is(Tuple2.of("rose",12))));
 ``` 
 * `FinishAtCount.of(3)` will finish the verification when 3 records have been produced by the `DataSet`.  
-* `FinishAtMatch.of(is(Tuple2.of("rose",12)))` finishes the verification when the passed hamcrest matcher returns a positive match.  
+* `FinishAtMatch.of(is(Tuple2.of("rose",12)))` finishes the verification when the passed hamcrest matcher returns a positive match. 
+   
 Both triggers work in batch and stream tests.
 
 If all triggers in a test case fired the test run will be stopped prematurely. This gives you the possibility
