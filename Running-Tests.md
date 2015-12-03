@@ -37,7 +37,7 @@ Matchers have been fulfilled. If not you will get an according exception. Change
 For each `.assertStream()` or `.asserDataSet()` you use, you can set a `VerifyFinishedTrigger`:
 ```java
 assertDataSet(dataSet, matcher, FinishAtCount.of(3));
-assertDataStream(dataStream, matcher, FinishAtMatch.of(is(Tuple2.of("rose",12))));
+assertDataStream(dataStream, matcher, FinishAtMatch.of(is(Tuple2.of(1,12))));
 ``` 
 `FinishAtCount.of(3)` will finish the verification when 3 records have been produced by the `DataSet`.  
 `FinishAtMatch.of(is(Tuple2.of("rose",12)))` finishes the verification when the passed hamcrest matcher returns a positive match.  
