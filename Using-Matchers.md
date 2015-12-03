@@ -38,4 +38,4 @@ The full documentation of this matcher can be found here: [ExpectedOutput](Expec
 
 ##Applying matchers to tuple values
 
-##Combining matcher
+##Combining matchers
