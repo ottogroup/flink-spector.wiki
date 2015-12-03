@@ -9,8 +9,8 @@ DataSet<String> dataSet = createTestDataSet(asList("fritz",
                                                    "hans"));
 DataStream<String> dataStream =
 			createTestDataStream(asList("fritz",
-                                                    "peter",
-                                                    "hans"));
+                                        "peter",
+                                        "hans"));
 ```
 ##Input Builder
 To create `Input` for your tests you can use the [`InputBuilder`](/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/input/InputBuilder.java):
