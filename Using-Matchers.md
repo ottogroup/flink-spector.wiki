@@ -36,6 +36,6 @@ If you have a simple test case where you wan't to check if the output contains a
 ```
 The full documentation of this matcher can be found here: [ExpectedOutput](ExpectedOutput-Matcher).
 
-##Applying matchers to tuple values.
+##Applying matchers to tuple values
 
-##Combining matcher 
+##Combining matcher
