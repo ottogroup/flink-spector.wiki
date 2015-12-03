@@ -46,5 +46,13 @@ Both triggers work in batch and stream tests.
 If all triggers in a test case fired the test run will be stopped prematurely. This gives you the possibility
 to finish tests early if your data flow is producing more output than you wan't to see or the data flow under test does not terminate regularly if the input closes. 
 
-
+A trigger can of course also be passed to `createTestOutputFormat()` `createTestSink()`:
+```java
+TestSink<Integer> sink = 
+		createTestSink(greaterThan(3), FinishAtMatch.of(is(1)));
+                                 
+TestOutputFormat<Integer> outputformat = 
+		createTestOutputFormat(lessThan(2),FinishAtCount.of(3)),
+                                                          
+```
 
