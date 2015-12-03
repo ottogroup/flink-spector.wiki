@@ -4,7 +4,7 @@ Testing Apache Flink's DataSet and DataStream API is almost identical,
 except for DataStream's working with time characteristics.  
 So there's no separate documentation for testing these API's.
 The chapter on input describes how to define *timed* input for streaming data flows.  
-Examples are made interchangeably with both API's.
+Examples are made for both API's.
 
 ##Defining Input
 
