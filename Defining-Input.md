@@ -1,5 +1,12 @@
 #Defining Input
 
+The shortest way of getting a `DataSet` or `DataStream` is to pass a `Collection` of your input records:
+```java
+import static java.util.Arrays.asList;
+...
+DataSet<String> dataSet = createTestDataSet(asList("fritz","peter","hans"));
+DataStream<String> dataStream = createTestDataStream(asList("fritz","peter","hans"));
+```
 ##Input Builder
 To create `Input` for your tests you can use the [`InputBuilder`](/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/input/InputBuilder.java):
 
