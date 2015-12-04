@@ -48,7 +48,7 @@ You can apply the same logic to the output of your dataflow. Create a wrapper fo
 class Person(){
 	private String id;
 	private String name;
-	private Integer age;
+	private int age;
 	private Long ts;
 // insert construtor, getter, setter...
 }
