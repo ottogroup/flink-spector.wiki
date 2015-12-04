@@ -1,7 +1,7 @@
 If you'd like to add functionality to the framework there are some good places to start.
 
 ## Providing input
-You can write your own input format or sink to feed data flows with input.
+You can write your own `InputFormat` or `SourceFunction` to feed data flows with input.
 But if you just like to add a new way of defining a list of input records,
 implement the [`Input`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/input/Input.java) or [`EventTimeInput`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-datastream/src/main/java/org/flinkspector/datastream/input/EventTimeInput.java) interface. 
 
