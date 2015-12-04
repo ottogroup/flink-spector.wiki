@@ -20,7 +20,7 @@ dataSet.output(outputFormat)
 env.executeTest()
 
 ```
-Using one of the test bases for JUnit is easier and better readable: 
+Using one of the test bases for JUnit is more comfortable and better readable: 
 ```java
 class Test extends TestBase {
 
