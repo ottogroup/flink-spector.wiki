@@ -1,10 +1,15 @@
-`ExpectedOutput` lets you define a collection of expected records:
+`ExpectedOutput` lets you define a collection of expected records, similar to the `InputBuilder`:
 ```java
 ExpectedOutput<Tuple2<String, Integer>> expectedOutput = ExpectedOutput
 			.create(Tuple2.of("test", 1))
-			.expect(Tuple2.of("why", 2))
-			.expect(Tuple2.of("not", 3));
+			.expect(Tuple2.of("why", 2),times(3))
+			.repeatAll(times(2));
 ```
+* .create(record) provides you with an instance of `ExpectedOutput` that has the generic type of the passed record.
+* .expect(record) adds a record to the collection of expected output.
+* .expect(record, int times) adds the record a number of times to the collection.
+* .repeatAll(int times) expect the collection up to this point multiple times.
+
 By default the matcher is just expecting your output to contain these records. 
 It does not care about order, duplicates or other records in the output.
 You can change this by calling `.refine()`:
