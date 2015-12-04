@@ -18,5 +18,5 @@ class Verifier<String> extends SimpleOutputVerifier<String> {
 }
 ```
 
-## VerifyFinishedTrigger
+## Finish triggers
 Provide custom a `VerifyFinishedTrigger` to add a new condition for finishing a verification early.
