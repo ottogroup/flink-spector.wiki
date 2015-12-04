@@ -47,7 +47,9 @@ class Test extends TestBase {
 * ####[Defining Input](Defining-Input)
 
 * ####[Using Matchers](Using-Matchers)
+
     * [**ExpectedOutput Matcher**](ExpectedOutput-Matcher)
+
     * [**AssertBlock Matcher**](AssertBlock-Matcher)
 
 * ####[Running Tests](Running-Tests)
