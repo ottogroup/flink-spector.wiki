@@ -27,7 +27,7 @@ but tests become easier to read using the assert statements.
 ##Defining a set of expected records.
 If you have a simple test case where you wan't to check if the output contains a collection of records, the best way is to use `ExpectedOutput`:
 ```java
-ExpectedOutput<String> output = ExpectedOutput
+ExpectedOutput<String> expected = ExpectedOutput
 		.create("Peter")
 		.expect("Linda"))
 		.expect("Klaus");
