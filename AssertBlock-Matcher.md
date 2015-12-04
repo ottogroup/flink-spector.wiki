@@ -9,6 +9,7 @@ OutputMatcher<Tuple2<String, Integer>> matcher =
 						.anyOfThem()
 						.onEachRecord();
 ```
+##Mapping tuples
 The first step of creating an `AssertBlock` is to name the values in the `Tuple`:
 ```java
 new AssertBlock<Tuple5<String,String,String,Integer,Long>("id",
@@ -21,12 +22,15 @@ Now each value in the tuple is accessible by a `String` key.
 If you wan`t to reuse a mapping you can define it separately:
 ```java
 TupleMask<Tuple3<String,String,Integer>> mask = 
-		TupleMask.create("name","postcode","age");
+		TupleMask.create("name", "postcode", "age");
 
 AssertBlock.fromMask(mask);
 ``` 
 If you don't wan't to make assertions on the whole tuple you can declare a mapping, shorter than the actual arity of the tuple. Or ignore fields by using `ignore` or `null`:
 new AssertBlock<Tuple5<String,String,String,Integer,Long>("id", "name");
+
+##Asserting values
+
 After mapping the `Tuple` you can add assertions to the keys:
 ```java
 new AssertBlock<Tuple2<String, Integer>>("name", "age")
@@ -36,6 +40,8 @@ new AssertBlock<Tuple2<String, Integer>>("name", "age")
 * `.assertThat(key,matcher)` takes a `String` key and a hamcrest matcher.
 
 You you can utilize the whole library of hamcrest matchers and it's [extensions](https://github.com/hamcrest/JavaHamcrest/wiki/Related-Projects).
+
+##Using quantifiers
 
 The last step is specify how many matchers have to be positive for a record to pass,
 and how many records have to pass to make the test successful:
@@ -54,3 +60,22 @@ new AssertBlock<Tuple2<String, Integer>>("name", "age")
 		.assertThat("age", lessThan(5))
 		.onEachRecord();
 ```
+##List of quantifiers
+You have a set of methods available to define your expectations.
+
+####Defining how many assertions have to be true:
+* `.anyOfThem()` at least one assertion.
+* `.oneOfThem()` exactly one of assertion.
+* `.exactlyNOfThem(number)` exactly a number of assertions.
+* `.atLeastNOfThem(number)` at least a number of assertions.
+* `.atMostNOfThem(number)` at most a number of assertions.
+
+####Defining how many records have to match:
+* `.onEachRecord()` all records.
+* `.onAnyRecord()` at least one record.
+* `.onOneRecord()` exactly one record.
+* `.noNoRecord()` no record is allowed to match.
+* `.onExactlyNRecords(number)` exactly a number of records.
+* `.onAtLeastNRecords(number)` at least a number of records.
+* `.onAtMostNRecords(number)` at most a number of records.
+
