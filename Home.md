@@ -37,6 +37,19 @@ class Test extends TestBase {
 
 }
 ```
+##Philosophy
+The concept of Flinkspector is to define a list of input for each input of a transformation and specify expectations for each endpoint.
+
+The best tactic for testing a Flink job, with Flinkspector, is to divide the whole processing logic of the job into smaller processing steps. Do this by bundling single steps in a method.  
+```java
+public static DataStream<Tuple2<Integer, String>> aggregateViews(DataStream<Tuple2<Integer, String>> stream) {
+	return stream.timeWindowAll(Time.of(20, seconds)).sum(0);
+}
+``` 
+You will be rewarded with the possibility to test processing steps during development. Using this pattern from the start of writing a job will enable you
+
+> Don't use anonymous or private inner classes for `MapFunction`, `FilterFunction` etc. Even if Flinkspector 
+> enables you to test them. Test all functions you defined using separate unit tests.
 
 
 ##Documentation
