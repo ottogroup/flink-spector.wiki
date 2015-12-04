@@ -42,7 +42,8 @@ The concept of Flinkspector is to define a list of input for each input of a tra
 
 The best tactic for testing a Flink job, with Flinkspector, is to divide the whole processing logic of the job into smaller processing steps. Do this by bundling multiple transformations into a method.  
 ```java
-public static DataStream<Tuple2<Integer, String>> aggregateViews(DataStream<Tuple2<Integer, String>> stream) {
+public static DataStream<Tuple2<Integer, String>> aggregateViews(
+		DataStream<Tuple2<Integer, String>> stream) {
 	return stream.timeWindowAll(Time.of(20, seconds)).sum(0);
 }
 ``` 
