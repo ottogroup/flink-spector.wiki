@@ -46,10 +46,10 @@ public static DataStream<Tuple2<Integer, String>> aggregateViews(DataStream<Tupl
 	return stream.timeWindowAll(Time.of(20, seconds)).sum(0);
 }
 ``` 
-You will be rewarded with the possibility to test processing steps during development. Using this pattern from the start of writing a job will enable you
+You will be rewarded with the possibility to incrementally test processing steps while the whole logic of the job has not been defined.
 
 > Don't use anonymous or private inner classes for `MapFunction`, `FilterFunction` etc. Even if Flinkspector 
-> enables you to test them. Test all functions you defined using separate unit tests.
+> enables you to test them. Test all functions you've written using separate unit tests.
 
 
 ##Documentation
