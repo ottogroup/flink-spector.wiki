@@ -46,10 +46,10 @@ You can apply the same logic to the output of your dataflow. You define a wrappe
 ```java
 //simplified POJO:
 class Person(){
-	public String id;
-	public String name;
-	public Integer age;
-	public Long name;
+	private String id;
+	private String name;
+	private Integer age;
+	private Long ts;
 // insert construtor, getter, setter...
 }
 
