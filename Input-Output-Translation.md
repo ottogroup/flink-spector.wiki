@@ -7,7 +7,7 @@ Input<String> input = InputBuilder
 		.emit(\"{ \"name\":\"rose\", \"age\":\"21\", \"ts\":12, \"id\":\"joto12345\" }")
 		.emit(\"{ \"name\":\"samanta\", \"age\":\"45\", \"ts\":12, \"id\":\"joto12345\" }");
 ```
-In this example the logic of your dataflow only works with the values of name and age. The rest is kept for later stages of processing.
+In this example the dataflow only works with the values of name and age. The remaining data is kept for later stages of processing.
 
 Specifying an `InputTranslator` lets you build your input in another form:
 ```java
