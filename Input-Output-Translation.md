@@ -44,7 +44,7 @@ Now test cases for your data flow are easier to set up, allowing you to write mo
 You can apply the same process to the verification of output from your data flow. Create a wrapper for `Matcher`:
 
 ```java
-//simplified POJO:
+//Example simplified POJO as output:
 class Person(){
 	private String id;
 	private String name;
