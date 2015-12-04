@@ -1,4 +1,5 @@
-In some cases it can be too much hassle to define the actual input or output of the data flow you're testing:
+##Input translation
+In some cases it can be too much hassle to define the actual input of the data flow you're testing:
 ```java
 Input<String> input = InputBuilder
 		.startWith("{ \"name\":\"hans\", \"age\":\"65\", \"ts\":12, \"id\":\"joto12345\" }")
@@ -10,7 +11,7 @@ In this example the logic of your dataflow only works with the values of name an
 
 Specifying an `InputTranslator` lets you build your input in another form:
 ```java
-private class TupleToJsonString
+class TupleToJsonString 
 	extends InputTranslator<Tuple2<String, Integer>, String> {
 
 	public TupleToJsonString(Input<Tuple2<String, Integer>> input) {
@@ -27,3 +28,18 @@ private class TupleToJsonString
 	}
 }
 ```
+Using the translator:
+```java
+Input<Tuple2<String,Integer>> input = InputBuilder
+		.startWith(Tuple2.of("hans",65))
+		.emit(Tuple2.of("fritz",12))
+		.emit(Tuple2.of("rose",21))
+		.emit(Tuple2.of("samanta", 45));
+
+Input<String> translatedInput = new TupleToJsonString(input);
+```
+Now test cases for your data flow are easier to setup allowing you to write more and smaller tests for corner cases. 
+
+##Output translation
+You can apply the same logic to output of your dataflow. But not the actual output gets converted, instead the `OutputVerifier` or `Matcher` works with another type.
+
