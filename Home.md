@@ -44,13 +44,15 @@ class Test extends TestBase {
 
 ##Documentation
 
-* ###Defining Input
+* ####Defining Input
 
-* ###Using Matchers
+* ####Using Matchers
+    * **ExpectedOutput Matcher**
+    * **AssertBlock Matcher**
 
-* ###Running Tests
+* ####Running Tests
 
-* ###Input Output Translation
+* ####Input Output Translation
 
-* ###Expanding the Framework
+* ####Expanding the Framework
 
