@@ -38,7 +38,7 @@ The full documentation of this matcher can be found here: [ExpectedOutput matche
 If you're output is not having tuple form but you like to use this matcher check out: [input output translation](). 
 
 ##Applying matchers to tuple values
-If you're testing data flows producing long tuples. Or you wan't to apply matchers to single values in your output, utilize `AssertBlock`:
+If you're testing data flows producing long tuples, but only are interested in certain values. Or you wan't to apply matchers to single values in your output, utilize `AssertBlock`:
 ```java
 OutputMatcher<Tuple2<String, Integer>> matcher =
 //name the values in your tuple with keys:
