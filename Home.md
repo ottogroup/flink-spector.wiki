@@ -54,7 +54,7 @@ class Test extends TestBase {
 
 * ####[Running Tests](Running-Tests)
 
-* ####Input Output Translation
+* ####[Input Output Translation](Input-Output-Translation)
 
 * ####Expanding the Framework
 
