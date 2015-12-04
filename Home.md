@@ -11,7 +11,7 @@ The Framework can be utilized directly by using the test environments, or the ba
 DataSetTestEnvironment env = 
 		DataSetTestEnvironment.createTestEnvironment(1)
 
-DataSet<Integer> dataSet = env.fromElements(1, 2, 3, 4, 5)
+DataSet<Integer> dataSet = env.createTestDataSet(asList(1,2,3))
 		.map((MapFunction<Integer,Integer>) (value) -> {return value + 1});
 
 ExpectedOutput<Integer> expectedOutput = 
