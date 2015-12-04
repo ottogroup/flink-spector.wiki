@@ -44,7 +44,7 @@ class Test extends TestBase {
 
 ##Documentation
 
-* ####Defining Input
+* ####[Defining Input](Defining-Input)
 
 * ####Using Matchers
     * **ExpectedOutput Matcher**
