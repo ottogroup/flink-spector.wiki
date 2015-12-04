@@ -7,7 +7,7 @@ implement the [`Input`](https://github.com/ottogroup/flink-spector/blob/master/f
 
 ## Output verification
 The output of dataflows is verifier by providing an [`OutputVerifier`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/runtime/OutputVerifier.java).
-If you just wan't to verify the output once at the end of the test extend: [`SimpleOutputVerifier`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/runtime/SimpleOutputVerifier.java):
+If you just wan't to verify the output once at the end, extend: [`SimpleOutputVerifier`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/runtime/SimpleOutputVerifier.java):
 ```java
 class Verifier<String> extends SimpleOutputVerifier<String> {
 	public void verify(List<String> output) throws Exception {
