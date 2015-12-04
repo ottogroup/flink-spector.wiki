@@ -38,7 +38,7 @@ Input<Tuple2<String,Integer>> input = InputBuilder
 
 Input<String> translatedInput = new TupleToJsonString(input);
 ```
-Now test cases for your data flow are easier to setup allowing you to write more and smaller tests for corner cases. 
+Now test cases for your data flow are easier to set up allowing you to write more and smaller tests. 
 
 ##Output translation
 You can apply the same logic to output of your dataflow. But not the actual output gets converted, instead the `OutputVerifier` or `Matcher` works with another type.
