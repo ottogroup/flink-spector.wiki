@@ -27,15 +27,14 @@ but tests become easier to read using the assert statements.
 ##Defining a set of expected records.
 If you have a simple test case where you wan't to check if the output contains a collection of records, the best way is to use `ExpectedOutput`:
 ```java
-	ExpectedOutput<Tuple2<String, Integer>> output = ExpectedOutput
-				.create(Tuple2.of("test", 1))
-				.expect(Tuple2.of("why", 2))
-				.expect(Tuple2.of("not", 3));
+ExpectedOutput<String> output = ExpectedOutput
+		.create("Peter")
+		.expect("Linda"))
+		.expect("Klaus");
 		// refine your expectations by adding requirements
-		output.refine().only();
+output.refine().only();
 ```
 The full documentation of this matcher can be found here: [ExpectedOutput matcher](ExpectedOutput-Matcher).
-If you're output is not in tuple form but you like to use this matcher check out: [input output translation](). 
 
 ##Applying matchers to tuple values
 If you're testing data flows producing long tuples, but only are interested in certain values. Or you wan't to apply matchers to single values in your output, utilize `AssertBlock`:
@@ -49,6 +48,8 @@ new AssertBlock<Tuple2<String, Integer>>("name", "value")
 	.anyOfThem().onEachRecord();
 ```
 The full documentation of this matcher can be found here: [AssertBlock matcher](AssertBlock-Matcher).
+If you're output is not in tuple form but you like to use this matcher check out: [output translation](). 
+
 ##Combining matchers
 `ExpectedOutput` and `AssertBlock` both produce a hamcrest matcher, so you can utilize the whole hamcrest library to combine these matchers with another:
 ```java
