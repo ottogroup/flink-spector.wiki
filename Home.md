@@ -3,7 +3,7 @@ except for data streams working with time characteristics. That's why no separat
 
 ##Introduction
 
-The Framework can be utilized directly by using the test environments, or the base classes for JUnit.
+The Framework can be utilized directly by using `DataSetTestEnvironment` or `DataStreamTestEnvironment`, or the base classes for JUnit.
 ```java
 DataSetTestEnvironment env = 
 		DataSetTestEnvironment.createTestEnvironment(1)
