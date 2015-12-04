@@ -5,9 +5,9 @@ import static org.hamcrest.Matchers.*;
 OutputMatcher<Tuple2<String, Integer>> matcher =
 				new AssertBlock<Tuple2<String, Integer>>("name", "age")
 						.assertThat("name", isA(String.class))
-						.assertThat("age", lessThan(5))
-						.anyOfThem()
-						.onEachRecord();
+						.assertThat("age", lessThan(45))
+						.assertThat("age", greaterThan(30))
+						.anyOfThem().onEachRecord();
 ```
 ##Mapping tuples
 The first step of creating an `AssertBlock` is to name the values in the `Tuple`:
@@ -26,7 +26,7 @@ TupleMask<Tuple3<String,String,Integer>> mask =
 
 AssertBlock.fromMask(mask);
 ``` 
-If you don't wan't to make assertions on the whole tuple you can declare a mapping, shorter than the actual arity of the tuple. Or disregard fields by using `ignore` or `null`:
+It's possible to map the tuple only partially, if you don't want to check all values. Declare a mapping, shorter than the actual arity of the tuple, or disregard fields by using `ignore` or `null`:
 ```java
 new AssertBlock<Tuple5<String,String,String,Integer,Long>("id", "name");
 new AssertBlock<Tuple5<String,String,String,Integer,Long>(ignore, 
@@ -40,7 +40,8 @@ After mapping the `Tuple` you can add assertions to the keys:
 ```java
 new AssertBlock<Tuple2<String, Integer>>("name", "age")
 		.assertThat("name", isA(String.class))
-		.assertThat("age", lessThan(5))
+		.assertThat("age", lessThan(45))
+		.assertThat("age", greaterThan(30))
 ```
 * `.assertThat(key,matcher)` takes a `String` key and a hamcrest matcher.
 
@@ -53,7 +54,7 @@ and how many records have to pass to make the test successful:
 ```java
 new AssertBlock<Tuple2<String, Integer>>("name", "age")
 		.assertThat("name", isA(String.class))
-		.assertThat("age", lessThan(5))
+		.assertThat("age", lessThan(45))
 		.anyOfThem().onEachRecord();
 ```
 `.anyOfThem()` states that at least one of the asserts have to be positive to declare a record verified. `.onEachRecord()` enforces each record produced by the output to be valid.
@@ -62,11 +63,11 @@ If no statement is made regarding the quantity of matching asserts, each specifi
 ```java
 new AssertBlock<Tuple2<String, Integer>>("name", "age")
 		.assertThat("name", isA(String.class))
-		.assertThat("age", lessThan(5))
+		.assertThat("age", lessThan(45))
 		.onEachRecord();
 ```
 ##List of quantifiers
-You have a set of methods available to define your expectations.
+A variety of statements are available to define your expectations.
 
 ####Defining how many assertions have to be true:
 * `.anyOfThem()` at least one assertion.
