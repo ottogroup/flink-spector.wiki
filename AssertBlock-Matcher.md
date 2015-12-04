@@ -9,7 +9,11 @@ OutputMatcher<Tuple2<String, Integer>> matcher =
 ```
 The first step of creating an `AssertBlock` is to name the values in the `Tuple`:
 ```java
-new AssertBlock<Tuple5<String,String,String,Integer,Long>("name")
+new AssertBlock<Tuple5<String,String,String,Integer,Long>("id",
+                                                          "name",
+                                                          "type",
+                                                          "count",
+                                                          "timestamp")
 
 
 ```
