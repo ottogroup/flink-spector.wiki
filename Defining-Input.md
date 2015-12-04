@@ -18,7 +18,7 @@ Input<Tuple2<String,Integer>> input = InputBuilder
 			.repeatAll(times(2))
 			.emit(Tuple2.of("four",3),times(3));
 ```
-* `.startWith(record)` provides you with an instance of `InputBuilder` that has the generic type of the passed *record*.  
+* `.startWith(record)` provides you with an instance of `InputBuilder` that has the generic type of the passed record.  
 * `.emit(record)` adds a record to the list of input.  
 * `.repeatAll(int times)` repeats all records, added to the input up to this point, a number of times.  
 * `.emit(record, int times)` adds the record a number of times to the end of the input.  
