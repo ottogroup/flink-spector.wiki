@@ -1,11 +1,11 @@
 If you'd like to add functionality to the framework there are some good places to start.
 
-## Input
+## Providing input
 You can write your own input format or sink to feed data flows with input.
 But if you just wan't add a new way of defining a list of input records,
 implement the [`Input`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/input/Input.java) or [`EventTimeInput`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-datastream/src/main/java/org/flinkspector/datastream/input/EventTimeInput.java) interface. 
 
-## Output verification
+## Verification of output
 The output of data flows is verified by providing an [`OutputVerifier`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/runtime/OutputVerifier.java).
 If you just wan't to verify the output once at the end, extend: [`SimpleOutputVerifier`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/runtime/SimpleOutputVerifier.java):
 ```java
