@@ -51,7 +51,7 @@ The full documentation of this matcher can be found here: [AssertBlock matcher](
 If you're output is not in tuple form but you like to use this matcher check out: [output translation](). 
 
 ##Combining matchers
-`ExpectedOutput` and `AssertBlock` both produce a hamcrest matcher, so you can utilize the whole hamcrest library to combine these matchers with another:
+`ExpectedOutput` and `AssertBlock` both produce a hamcrest matcher, so you can utilize hamcrest's library to combine these matchers with another:
 ```java
 import static org.hamcrest.Matchers.*;
 //...
