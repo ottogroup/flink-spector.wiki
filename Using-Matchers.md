@@ -69,4 +69,4 @@ OutputMatcher<Tuple2<String, Integer>> matcher =
 assertStream(dataStream, allOf(output, hasItem(Tuple2("why",2)), matcher));
 ```
 
-For more information on combining matchers check out the .
+For more information on combining hamcrest matchers check out: [Matchers](http://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/Matchers.html).
