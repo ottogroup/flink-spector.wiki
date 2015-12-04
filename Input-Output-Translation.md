@@ -41,5 +41,28 @@ Input<String> translatedInput = new TupleToJsonString(input);
 Now test cases for your data flow are easier to set up allowing you to write more and smaller tests. 
 
 ##Output translation
-You can apply the same logic to output of your dataflow. But not the actual output gets converted, instead the `OutputVerifier` or `Matcher` works with another type.
+You can apply the same logic to the output of your dataflow. But the `OutputVerifier` or `Matcher` is converted another type:
+```java
+//simplified POJO:
+class Person(){
+	public String id;
+	public String name;
+	public Integer age;
+	public Long name;
+// insert construtor, getter, setter...
+}
+
+class TupleToPerson extends MatcherTranslator<Person,Tuple2<String,Integer>> {
+
+	public TupleToPerson(Matcher<Iterable<Tuple2<String, Integer>>> matcher) {
+		super(matcher);
+	}
+
+	@Override
+	protected Tuple2<String, Integer> translate(Person p) {
+		return Tuple2.of(p.getName,p.getAge);
+	}
+}
+
+```
 
