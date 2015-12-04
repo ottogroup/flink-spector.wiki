@@ -45,7 +45,7 @@ Note: that you have to call `.close();` at the end to convert the `SourceBuilder
 
 ##Using EventTimeInputBuilder
 
-To provide the possibility to test streaming data flows that use windowing the framework sets the `TimeCharacteristic`, of the wrapped `StreamExecutionEnvironment`, to `EventTime`. The `ParallelFromStreamRecordsFunction` in the background is emitting a `DataStream` with timestamps and watermarks in order to test long running windows in the matter of a few seconds. 
+To provide the possibility to test streaming data flows that use windowing the framework sets the `TimeCharacteristic`, of the wrapped `StreamExecutionEnvironment`, to `EventTime`. The `ParallelFromStreamRecordsFunction` utilized in the background is emitting a `DataStream` with timestamps and watermarks in order to test long running windows in the matter of a few seconds. 
 
 To use this feature you have to create `EventTimeInput` using the [`EventTimeInputBuilder`](/ottogroup/flink-spector/blob/master/flinkspector-datastream/src/main/java/org/flinkspector/datastream/input/EventTimeInputBuilder.java):
 ```java
