@@ -77,6 +77,6 @@ OutputMatcher<Tuple2<String, Integer>> matcher =
                         .assertThat("age", lessThan(55))
                         .onEachRecord();
 
-assertStream(dataStream, new TupleToPerson(macther));
+assertStream(dataStream, new TupleToPerson(matcher));
 ```
 
