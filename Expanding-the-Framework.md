@@ -6,7 +6,7 @@ But if you just wan't add a new way of defining a list of input records,
 implement the [`Input`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/input/Input.java) or [`EventTimeInput`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-datastream/src/main/java/org/flinkspector/datastream/input/EventTimeInput.java) interface. 
 
 ## Output verification
-The output of dataflows is verifier by providing an [`OutputVerifier`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/runtime/OutputVerifier.java).
+The output of data flows is verified by providing an [`OutputVerifier`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/runtime/OutputVerifier.java).
 If you just wan't to verify the output once at the end, extend: [`SimpleOutputVerifier`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/runtime/SimpleOutputVerifier.java):
 ```java
 class Verifier<String> extends SimpleOutputVerifier<String> {
@@ -18,5 +18,5 @@ class Verifier<String> extends SimpleOutputVerifier<String> {
 }
 ```
 
-
-## Trigger
+## VerifyFinishedTrigger
+Provide custom a `VerifyFinishedTrigger` to add a new condition for finishing a verification early.
