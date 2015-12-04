@@ -25,7 +25,7 @@ TupleMask<Tuple3<String,String,Integer>> mask =
 
 AssertBlock.fromMask(mask);
 ``` 
-If you don't wan't to use assertions on the whole tuple you can declare a mapping, shorter than the actual arrity of the tuple. Or ignore fields by using `ignore` or `null`:
+If you don't wan't to make assertions on the whole tuple you can declare a mapping, shorter than the actual arity of the tuple. Or ignore fields by using `ignore` or `null`:
 new AssertBlock<Tuple5<String,String,String,Integer,Long>("id", "name");
 After mapping the `Tuple` you can add assertions to the keys:
 ```java
