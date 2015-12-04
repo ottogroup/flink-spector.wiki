@@ -45,7 +45,7 @@ Note: that you have to call `.close();` at the end to convert the `SourceBuilder
 
 ##Using EventTimeInputBuilder
 
-To provide the possibility to test streaming data flows that use windowing the framework sets the `TimeCharacteristic`, of the underlying `StreamExecutionEnvironment`, to `EventTime`. The `ParallelFromStreamRecordsFunction` in the background is emitting a `DataStream` with timestamps and watermarks in order to test long running windows in the matter of a few seconds. 
+To provide the possibility to test streaming data flows that use windowing the framework sets the `TimeCharacteristic`, of the wrapped `StreamExecutionEnvironment`, to `EventTime`. The `ParallelFromStreamRecordsFunction` in the background is emitting a `DataStream` with timestamps and watermarks in order to test long running windows in the matter of a few seconds. 
 
 To use this feature you have to create `EventTimeInput` using the [`EventTimeInputBuilder`](/ottogroup/flink-spector/blob/master/flinkspector-datastream/src/main/java/org/flinkspector/datastream/input/EventTimeInputBuilder.java):
 ```java
@@ -60,7 +60,7 @@ EventTimeInput<Tuple2<Integer, String>> etInput =
 ```
 * `.startWith(record)` provides you with an instance of `EventTimeInputBuilder` that has the generic type of the passed record.
 
-* `.emit(record, TimeSpan span)` adds a record to the list of input with a time gap between the previous record and this record, set by `TimeSpan`. You can use `After` or `Before`, where `Before` subtracts from the timestamp the previous record has. The records will be emitted in the order they're added to the input. **Using `Before` will create input with not continuously rising timestamps**. However the framework will calculate and emit ideal watermarks in this case. 
+* `.emit(record, TimeSpan span)` adds a record to the list of input with a time gap between the previous record and this record, set by `TimeSpan`. You can use `After` or `Before`, where `Before` subtracts from the timestamp the previous record has. The records will be emitted in the order they're added to the input. **Using `Before` will create input with not continuously rising timestamps!** However the framework will calculate and emit ideal watermarks in this case. 
 
 * `.emit(record, TimeSpan span, int times)` adds the record a number of times to the end of the input. With the `TimeSpan` between each repetition. 
 
