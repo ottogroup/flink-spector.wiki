@@ -18,5 +18,5 @@ class Verifier<String> extends SimpleOutputVerifier<String> {
 }
 ```
 
-## Finish triggers
+## Finished triggers
 Write a custom [`VerifyFinishedTrigger`](https://github.com/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/trigger/VerifyFinishedTrigger.java) to provide a new condition for finishing a verification early.
