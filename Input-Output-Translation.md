@@ -1,5 +1,5 @@
 ##Input translation
-In some cases it can be too much hassle to define the actual input of the data flow you're testing:
+In some cases it can be too much hassle to define the actual test `Input` of the data flow you're testing:
 ```java
 Input<String> input = InputBuilder
 		.startWith("{ \"name\":\"hans\", \"age\":\"65\", \"ts\":12, \"id\":\"joto12345\" }")
@@ -9,7 +9,7 @@ Input<String> input = InputBuilder
 ```
 In this example the dataflow only works with the values of name and age. The remaining data is kept for later stages of processing.
 
-Specifying an `InputTranslator` lets you build your input in another form:
+Specifying an `InputTranslator` lets you build your input with a using a different data type:
 ```java
 class TupleToJsonString 
 	extends InputTranslator<Tuple2<String, Integer>, String> {
@@ -28,7 +28,7 @@ class TupleToJsonString
 	}
 }
 ```
-Using the translator:
+Use the translator:
 ```java
 Input<Tuple2<String,Integer>> input = InputBuilder
 		.startWith(Tuple2.of("hans",65))
@@ -38,10 +38,10 @@ Input<Tuple2<String,Integer>> input = InputBuilder
 
 Input<String> translatedInput = new TupleToJsonString(input);
 ```
-Now test cases for your data flow are easier to set up allowing you to write more and smaller tests. 
+Now test cases for your data flow are easier to set up, allowing you to write more and smaller tests. 
 
 ##Output translation
-You can apply the same logic to the output of your dataflow. Create a wrapper for `Matcher`:
+You can apply the same process to the verification of output from your data flow. Create a wrapper for `Matcher`:
 
 ```java
 //simplified POJO:
