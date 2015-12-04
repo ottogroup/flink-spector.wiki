@@ -13,7 +13,5 @@ new AssertBlock<Tuple5<String,String,String,Integer,Long>("id",
                                                           "name",
                                                           "type",
                                                           "count",
-                                                          "timestamp")
-
-
+                                                          "timestamp");
 ```
