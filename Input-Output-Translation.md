@@ -41,7 +41,7 @@ Input<String> translatedInput = new TupleToJsonString(input);
 Now test cases for your data flow are easier to set up allowing you to write more and smaller tests. 
 
 ##Output translation
-You can apply the same logic to the output of your dataflow. You define a wrapper for your `OutputVeriefier` or `Matcher`:
+You can apply the same logic to the output of your dataflow. Create a wrapper for `Matcher`:
 
 ```java
 //simplified POJO:
