@@ -76,6 +76,9 @@ A variety of statements are available to define your expectations.
 * `.atLeastNOfThem(number)` at least a number of assertions.
 * `.atMostNOfThem(number)` at most a number of assertions.
 
+> Note: Each of them is applied if none of these methods are defined.  
+> A `.noneOfThem()` statement is not implemented because of it's ambiguity. If you wan't to this logic, negate all your assertions with the `Not` matcher from hamcrest: `.assertThat("age", not(lessThan(45)))`.
+
 ####Defining how many records have to match:
 * `.onEachRecord()` all records.
 * `.onAnyRecord()` at least one record.
