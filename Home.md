@@ -49,7 +49,7 @@ public static DataStream<Tuple2<Integer, String>> aggregateViews(
 ``` 
 You will be rewarded with the opportunity to incrementally test processing steps while the whole logic of the job has not been defined. Side effects include: more comprehensible code and the possibility to easily recompose steps.  
 
-> Don't use anonymous or private inner classes for `MapFunction`, `FilterFunction` etc. Even if Flinkspector 
+> Don't use anonymous or private inner classes for `MapFunction`, `FilterFunction` etc., even if Flinkspector 
 > enables you to test them. Test all functions you've written using separate unit tests.
 
 
