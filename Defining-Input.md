@@ -29,7 +29,7 @@ DataSet<Tuple2<String,Integer>> dataSet = createTestDataSet(input);
 DataStream<Tuple2<String,Integer>> dataStream = createTestDataStream(input);
 ```   
 
-If you're extending the `TestBase` or `StreamTestBase`, you can create a `DataSet` or `DataStream` in one step in fluent way by using `.createTestDataSetWith(record)` or `.createTestDataStreamWith(record)`:
+If you're extending the `DataSetTestBase` or `StreamTestBase`, you can create a `DataSet` or `DataStream` in one step in fluent way by using `.createTestDataSetWith(record)` or `.createTestDataStreamWith(record)`:
 
 ```java
 DataSet<Tuple2<String,Integer>> dataStream = 
