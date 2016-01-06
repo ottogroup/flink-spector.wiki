@@ -41,27 +41,27 @@ If you're testing data flows producing long tuples, but only are interested in c
 ```java
 OutputMatcher<Tuple2<String, Integer>> matcher =
 //name the values in your tuple with keys:
-new AssertBlock<Tuple2<String, Integer>>("name", "value")
+new MatchTuples<Tuple2<String, Integer>>("name", "value")
 //add an assertion using a value and hamcrest matchers
 	.assertThat("name", isA(String.class))
 	.assertThat("value", lessThan(5))
 	.anyOfThem().onEachRecord();
 ```
-The full documentation of this matcher can be found here: [AssertBlock matcher](AssertBlock-Matcher).
+The full documentation of this matcher can be found here: [MatchTuples matcher](MatchTuples-Matcher).
 If you're output is not in tuple form but you like to use this matcher check out: [output translation](). 
 
 ##Combining matchers
-`ExpectedOutput` and `AssertBlock` both produce a hamcrest matcher, so you can utilize hamcrest's library to combine these matchers with another:
+`ExpectedRecords` and `MatchTuples` both produce a hamcrest matcher, so you can utilize hamcrest's library to combine these matchers with another:
 ```java
 import static org.hamcrest.Matchers.*;
 //...
-ExpectedOutput<Tuple2<String, Integer>> output = ExpectedOutput
+ExpectedRecords<Tuple2<String, Integer>> output = ExpectedRecords
 		.create(Tuple2.of("test", 1))
 		.expect(Tuple2.of("why", 2))
 		.expect(Tuple2.of("not", 3));
 
 OutputMatcher<Tuple2<String, Integer>> matcher =
-		new AssertBlock<Tuple2<String, Integer>>("name", "value")
+		new MatchTuples<Tuple2<String, Integer>>("name", "value")
 				.assertThat("name", isA(String.class))
 				.assertThat("value", lessThan(5))
 				.onEachRecord();
