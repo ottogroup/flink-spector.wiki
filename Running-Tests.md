@@ -7,10 +7,10 @@ class Test extends StreamTestBase {
         DataSet<Integer> dataSet = createTestDataSet(asList(1,2,3))
             .map((MapFunction<Integer,Integer>) (value) -> {return value + 1});
 
-        ExpectedOutput<Integer> expectedOutput = 
-            new ExpectedOutput<Integer>().expectAll(asList(2,3,4))
+        ExpectedRecords<Integer> expected = 
+            new ExpectedRecords<Integer>().expectAll(asList(2,3,4))
 
-        assertDataSet(dataSet, expectedOutput);
+        assertDataSet(dataSet, expected);
     }
 
 }
@@ -22,10 +22,10 @@ Alternatively tests can be set up like this:
         DataSet<Integer> dataSet = createTestDataSet(asList(1,2,3))
             .map((MapFunction<Integer,Integer>) (value) -> {return value + 1});
 
-        ExpectedOutput<Integer> expectedOutput = 
-            new ExpectedOutput<Integer>().expectAll(asList(2,3,4))
+        ExpectedRecords<Integer> expected = 
+            new ExpectedRecords<Integer>().expectAll(asList(2,3,4))
 
-        dataSet.output(createTestOutputFormat(expectedOutput));
+        dataSet.output(createTestOutputFormat(expected));
 }
 ```
 Flinkspector will execute the test environment automatically. 
@@ -34,7 +34,7 @@ Flinkspector will execute the test environment automatically.
 Test will run with a default timeout of 4 seconds. If the timeout has expired the framework checks whether the
 Matchers have been fulfilled. If not you will get an according exception. Change the timeout with `.setTimeout(long interval)` interval in milliseconds.
 
-For each `.assertStream()` or `.asserDataSet()` you use, you can set a `VerifyFinishedTrigger`:
+For each `.assertStream()` or `.assertDataSet()` you use, you can set a `VerifyFinishedTrigger`:
 ```java
 assertDataSet(dataSet, matcher, FinishAtCount.of(3));
 assertStream(dataStream, matcher, FinishAtMatch.of(is(Tuple2.of("rose",12))));
