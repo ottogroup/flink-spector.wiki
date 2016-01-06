@@ -1,18 +1,18 @@
-`AssertBlock` lets you build a matcher, querying tupled output on value basis:
+`MatchTuples` lets you build a matcher, querying tupled output on value basis:
 ```java
 import static org.hamcrest.Matchers.*;
 //...
 OutputMatcher<Tuple2<String, Integer>> matcher =
-				new AssertBlock<Tuple2<String, Integer>>("name", "age")
+				new MatchTuples<Tuple2<String, Integer>>("name", "age")
 						.assertThat("name", isA(String.class))
 						.assertThat("age", lessThan(45))
 						.assertThat("age", greaterThan(30))
 						.anyOfThem().onEachRecord();
 ```
 ##Mapping tuples
-The first step of creating an `AssertBlock` is to name the values in the `Tuple`:
+The first step of creating an `MatchTuples` is to name the values in the `Tuple`:
 ```java
-new AssertBlock<Tuple5<String,String,String,Integer,Long>("id",
+new MatchTuples<Tuple5<String,String,String,Integer,Long>("id",
                                                           "name",
                                                           "type",
                                                           "count",
@@ -24,12 +24,12 @@ If you wan`t to reuse a mapping you can define it separately:
 TupleMask<Tuple3<String,String,Integer>> mask = 
 		TupleMask.create("name", "postcode", "age");
 
-AssertBlock.fromMask(mask);
+MatchTuples.fromMask(mask);
 ``` 
 It's possible to map the tuple only partially, if you don't want to check all values. Declare a mapping, shorter than the actual arity of the tuple, or disregard fields by using `ignore` or `null`:
 ```java
-new AssertBlock<Tuple5<String,String,String,Integer,Long>("id", "name");
-new AssertBlock<Tuple5<String,String,String,Integer,Long>(ignore, 
+new MatchTuples<Tuple5<String,String,String,Integer,Long>("id", "name");
+new MatchTuples<Tuple5<String,String,String,Integer,Long>(ignore, 
                                                           "name",
                                                           ignore, 
                                                           "count");
@@ -38,7 +38,7 @@ new AssertBlock<Tuple5<String,String,String,Integer,Long>(ignore,
 
 After mapping the `Tuple` you can add assertions to the keys:
 ```java
-new AssertBlock<Tuple2<String, Integer>>("name", "age")
+new MatchTuples<Tuple2<String, Integer>>("name", "age")
 		.assertThat("name", isA(String.class))
 		.assertThat("age", lessThan(45))
 		.assertThat("age", greaterThan(30))
@@ -52,7 +52,7 @@ You you can utilize the whole library of hamcrest matchers and it's [extensions]
 The last step is specify how many matchers have to be positive for a record to pass,
 and how many records have to pass to make the test successful:
 ```java
-new AssertBlock<Tuple2<String, Integer>>("name", "age")
+new MatchTuples<Tuple2<String, Integer>>("name", "age")
 		.assertThat("name", isA(String.class))
 		.assertThat("age", lessThan(45))
 		.anyOfThem().onEachRecord();
@@ -61,7 +61,7 @@ new AssertBlock<Tuple2<String, Integer>>("name", "age")
 
 If no statement is made regarding the quantity of matching asserts, each specified assert has to match in order to make a record valid.
 ```java
-new AssertBlock<Tuple2<String, Integer>>("name", "age")
+new MatchTuples<Tuple2<String, Integer>>("name", "age")
 		.assertThat("name", isA(String.class))
 		.assertThat("age", lessThan(45))
 		.onEachRecord();
