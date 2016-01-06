@@ -11,28 +11,28 @@ DataSetTestEnvironment env =
 DataSet<Integer> dataSet = env.createTestDataSet(asList(1,2,3))
 		.map((MapFunction<Integer,Integer>) (value) -> {return value + 1});
 
-ExpectedOutput<Integer> expectedOutput = 
-		new ExpectedOutput<Integer>().expectAll(asList(2,3,4))
+ExpectedRecords<Integer> expected = 
+		new ExpectedRecords<Integer>().expectAll(asList(2,3,4))
 
 OutputFormat<Integer> outputFormat = 
-		env.createTestOutputFormat(new HamcrestVerifier(expectedOutput)))
+		env.createTestOutputFormat(new HamcrestVerifier(expected)))
 dataSet.output(outputFormat)
 env.executeTest()
 
 ```
 Using one of the test bases for JUnit is more comfortable and better readable: 
 ```java
-class Test extends TestBase {
+class Test extends DataSetTestBase {
 
     @org.junit.Test
     public myTest() {
         DataSet<Integer> dataSet = createTestDataSet(asList(1,2,3))
             .map((MapFunction<Integer,Integer>) (value) -> {return value + 1});
 
-        ExpectedOutput<Integer> expectedOutput = 
-            new ExpectedOutput<Integer>().expectAll(asList(2,3,4))
+        ExpectedRecords<Integer> expected = 
+            new ExpectedRecords<Integer>().expectAll(asList(2,3,4))
 
-        assertDataSet(dataSet, expectedOutput);
+        assertDataSet(dataSet, expected);
     }
 
 }
