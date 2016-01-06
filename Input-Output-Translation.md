@@ -72,7 +72,7 @@ DataStream<Person> dataStream;
 //...
 
 OutputMatcher<Tuple2<String, Integer>> matcher =
-                new AssertBlock<Tuple2<String, Integer>>("name", "age")
+                new MatchTuples<Tuple2<String, Integer>>("name", "age")
                         .assertThat("name", isA(String.class))
                         .assertThat("age", lessThan(55))
                         .onEachRecord();
