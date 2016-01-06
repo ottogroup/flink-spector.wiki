@@ -25,16 +25,16 @@ In the background the framework also creates a `TestOutputFormat` or `TestSink` 
 but tests become easier to read using the assert statements.
 
 ##Defining a set of expected records.
-For simple test cases where you just wan't to check if the output contains a collection of records, the best way is to use `ExpectedOutput`:
+For simple test cases where you just wan't to check if the output contains a collection of records, the best way is to use `ExpectedRecords`:
 ```java
-ExpectedOutput<String> expected = ExpectedOutput
+ExpectedRecords<String> expected = ExpectedRecords
 		.create("Peter")
 		.expect("Linda"))
 		.expect("Klaus");
 		// refine your expectations by adding requirements
 output.refine().only();
 ```
-The full documentation of this matcher can be found here: [ExpectedOutput matcher](ExpectedOutput-Matcher).
+The full documentation of this matcher can be found here: [ExpectedRecords matcher](ExpectedRecords-Matcher).
 
 ##Applying matchers to tuple values
 If you're testing data flows producing long tuples, but only are interested in certain values. Or you wan't to apply matchers to single values in your output. Utilize `AssertBlock`:
