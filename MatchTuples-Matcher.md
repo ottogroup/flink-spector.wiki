@@ -10,7 +10,7 @@ OutputMatcher<Tuple2<String, Integer>> matcher =
 						.anyOfThem().onEachRecord();
 ```
 ##Mapping tuples
-The first step of creating an `MatchTuples` is to name the values in the `Tuple`:
+The first step of working with `MatchTuples` is to name the values in the `Tuple`:
 ```java
 new MatchTuples<Tuple5<String,String,String,Integer,Long>("id",
                                                           "name",
