@@ -3,24 +3,7 @@ except for data streams working with time characteristics. That's why no separat
 
 ##Introduction
 
-The Framework can be utilized directly by using `DataSetTestEnvironment` or `DataStreamTestEnvironment`, or the base classes for JUnit.
-```java
-DataSetTestEnvironment env = 
-		DataSetTestEnvironment.createTestEnvironment(1)
-
-DataSet<Integer> dataSet = env.createTestDataSet(asList(1,2,3))
-		.map((MapFunction<Integer,Integer>) (value) -> {return value + 1});
-
-ExpectedRecords<Integer> expected = 
-		new ExpectedRecords<Integer>().expectAll(asList(2,3,4))
-
-OutputFormat<Integer> outputFormat = 
-		env.createTestOutputFormat(new HamcrestVerifier(expected)))
-dataSet.output(outputFormat)
-env.executeTest()
-
-```
-Using one of the test bases for JUnit is more comfortable and better readable: 
+The Framework can be utilised by using one of the base classes for JUnit:
 ```java
 class Test extends DataSetTestBase {
 
@@ -68,4 +51,3 @@ You will be rewarded with the opportunity to incrementally test processing steps
 * ####[Input Output Translation](Input-Output-Translation)
 
 * ####[Expanding the Framework](Expanding-the-Framework)
-
