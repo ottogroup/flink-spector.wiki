@@ -18,14 +18,12 @@ class Test extends StreamTestBase {
 Alternatively tests can be set up like this:
 ``` java
 @org.junit.Test
-    public myTest() {
-        DataSet<Integer> dataSet = createTestDataSet(asList(1,2,3))
-            .map((MapFunction<Integer,Integer>) (value) -> {return value + 1});
-
-        ExpectedRecords<Integer> expected = 
-            new ExpectedRecords<Integer>().expectAll(asList(2,3,4))
-
-        dataSet.output(createTestOutputFormat(expected));
+public myTest() {
+     DataSet<Integer> dataSet = createTestDataSet(asList(1,2,3))
+        .map((MapFunction<Integer,Integer>) (value) -> {return value + 1});
+     ExpectedRecords<Integer> expected = 
+         new ExpectedRecords<Integer>().expectAll(asList(2,3,4))
+     dataSet.output(createTestOutputFormat(expected));
 }
 ```
 Flinkspector will execute the test environment automatically. 
