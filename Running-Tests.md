@@ -23,6 +23,7 @@ public myTest() {
         .map((MapFunction<Integer,Integer>) (value) -> {return value + 1});
      ExpectedRecords<Integer> expected = 
          new ExpectedRecords<Integer>().expectAll(asList(2,3,4))
+
      dataSet.output(createTestOutputFormat(expected));
 }
 ```
