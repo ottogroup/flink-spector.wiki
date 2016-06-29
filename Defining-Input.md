@@ -53,7 +53,7 @@ EventTimeInput<Tuple2<Integer, String>> etInput =
 		EventTimeInputBuilder.startWith(Tuple2.of(1, "fritz"))
 				.emit(Tuple2.of(1, "hans"), after(15, seconds))
 				.emit(Tuple2.of(1, "heidi"), before(5, seconds))
-				.emit(Tuple2.of(3, "peter"), after(20, seconds), times(10))
+				.emit(Tuple2.of(3, "peter"), intoWindow(20, seconds), times(10))
 				.repeatAll(after(10, seconds), times(1))
 				.close();
 
