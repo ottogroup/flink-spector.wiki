@@ -50,4 +50,4 @@ You will be rewarded with the opportunity to incrementally test processing steps
 
 * [Input Output Translation](Input-Output-Translation)
 
-* ####[Expanding the Framework](Expanding-the-Framework)
+* [Expanding the Framework](Expanding-the-Framework)
