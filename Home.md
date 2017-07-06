@@ -38,16 +38,16 @@ You will be rewarded with the opportunity to incrementally test processing steps
 
 ## Documentation
 
-* ####[Defining Input](Defining-Input)
+* [Defining Input](Defining-Input)
 
-* ####[Using Matchers](Using-Matchers)
+* [Using Matchers](Using-Matchers)
 
     * [**ExpectedOutput Matcher**](ExpectedOutput-Matcher)
 
     * [**AssertBlock Matcher**](AssertBlock-Matcher)
 
-* ####[Running Tests](Running-Tests)
+* [Running Tests](Running-Tests)
 
-* ####[Input Output Translation](Input-Output-Translation)
+* [Input Output Translation](Input-Output-Translation)
 
 * ####[Expanding the Framework](Expanding-the-Framework)
