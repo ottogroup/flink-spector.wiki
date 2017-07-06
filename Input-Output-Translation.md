@@ -1,4 +1,4 @@
-##Input translation
+## Input translation
 In some cases it can be too much hassle to define the actual test `Input` of the data flow you're testing:
 ```java
 Input<String> input = InputBuilder
@@ -40,7 +40,7 @@ Input<String> translatedInput = new TupleToJsonString(input);
 ```
 Now test cases for your data flow are easier to set up, allowing you to write more and smaller tests. 
 
-##Output translation
+## Output translation
 You can apply the same process to the verification of output from your data flow. Create a wrapper for `Matcher`:
 
 ```java
