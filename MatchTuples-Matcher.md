@@ -9,7 +9,7 @@ OutputMatcher<Tuple2<String, Integer>> matcher =
 						.assertThat("age", greaterThan(30))
 						.anyOfThem().onEachRecord();
 ```
-##Mapping tuples
+## Mapping tuples
 The first step of working with `MatchTuples` is to name the values in the `Tuple`:
 ```java
 new MatchTuples<Tuple5<String,String,String,Integer,Long>("id",
@@ -34,7 +34,7 @@ new MatchTuples<Tuple5<String,String,String,Integer,Long>(ignore,
                                                           ignore, 
                                                           "count");
 ```
-##Asserting values
+## Asserting values
 
 After mapping the `Tuple` you can add assertions to the keys:
 ```java
@@ -47,7 +47,7 @@ new MatchTuples<Tuple2<String, Integer>>("name", "age")
 
 You you can utilize the whole library of hamcrest matchers and it's [extensions](https://github.com/hamcrest/JavaHamcrest/wiki/Related-Projects).
 
-##Using quantifiers
+## Using quantifiers
 
 The last step is specify how many matchers have to be positive for a record to pass,
 and how many records have to pass to make the test successful:
@@ -66,10 +66,10 @@ new MatchTuples<Tuple2<String, Integer>>("name", "age")
 		.assertThat("age", lessThan(45))
 		.onEachRecord();
 ```
-##List of quantifiers
+## List of quantifiers
 A variety of statements are available to define your expectations.
 
-####Defining how many assertions have to be true:
+#### Defining how many assertions have to be true:
 * `.anyOfThem()` at least one assertion.
 * `.oneOfThem()` exactly one of assertion.
 * `.exactlyNOfThem(number)` exactly a number of assertions.
@@ -79,7 +79,7 @@ A variety of statements are available to define your expectations.
 > Note: Each of them is applied if none of these methods have been defined.  
 > A `.noneOfThem()` statement is not implemented because of it's ambiguity. If you wan't to this logic, negate all your assertions with the `Not` matcher from hamcrest: `.assertThat("age", not(lessThan(45)))`.
 
-####Defining how many records have to match:
+#### Defining how many records have to match:
 * `.onEachRecord()` all records.
 * `.onAnyRecord()` at least one record.
 * `.onOneRecord()` exactly one record.
