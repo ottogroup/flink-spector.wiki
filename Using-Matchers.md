@@ -24,7 +24,7 @@ assertDataStream(dataStream, hasItem(Tuple2.of("value","key")));
 In the background the framework also creates a `TestOutputFormat` or `TestSink` and adds it to the data flow,
 but tests become easier to read using the assert statements.
 
-##Defining a set of expected records.
+## Defining a set of expected records.
 For simple test cases where you just wan't to check if the output contains a collection of records, the best way is to use `ExpectedRecords`:
 ```java
 ExpectedRecords<String> expected = ExpectedRecords
@@ -36,7 +36,7 @@ output.refine().only();
 ```
 The full documentation of this matcher can be found here: [ExpectedRecords matcher](ExpectedRecords-Matcher).
 
-##Applying matchers to tuple values
+## Applying matchers to tuple values
 If you're testing data flows producing long tuples, but only are interested in certain values. Or you wan't to apply matchers to single values in your output. Utilize `AssertBlock`:
 ```java
 OutputMatcher<Tuple2<String, Integer>> matcher =
@@ -50,7 +50,7 @@ new MatchTuples<Tuple2<String, Integer>>("name", "value")
 The full documentation of this matcher can be found here: [MatchTuples matcher](MatchTuples-Matcher).
 If you're output is not in tuple form but you like to use this matcher check out: [output translation](). 
 
-##Combining matchers
+## Combining matchers
 `ExpectedRecords` and `MatchTuples` both produce a hamcrest matcher, so you can utilize hamcrest's library to combine these matchers with another:
 ```java
 import static org.hamcrest.Matchers.*;
