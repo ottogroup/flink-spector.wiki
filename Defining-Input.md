@@ -43,7 +43,7 @@ DataSet<Tuple2<String,Integer>> dataStream =
 ```  
 Note: that you have to call `.close();` at the end to convert the `SourceBuilder` into a `DataSet`.
 
-##Using EventTimeInputBuilder
+## Using EventTimeInputBuilder
 
 To provide the possibility to test streaming data flows that use windowing the framework sets the `TimeCharacteristic`, of the wrapped `StreamExecutionEnvironment`, to `EventTime`. The `ParallelFromStreamRecordsFunction` utilized in the background is emitting a `DataStream` with timestamps and watermarks in order to test long running windows in the matter of a few seconds. 
 
