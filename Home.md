@@ -1,7 +1,7 @@
 Testing Apache Flink's `DataSet` and `DataStream` API with Flinkspector is almost identical,
 except for data streams working with time characteristics. That's why no separate documentation, for testing these API's, is provided. The chapter on input describes how to define *timed* input for streaming data flows. Most examples are made for `DataSet` and `DataStream`.
 
-##Introduction
+## Introduction
 
 The Framework can be utilised by using one of the base classes for JUnit:
 ```java
@@ -20,7 +20,7 @@ class Test extends DataSetTestBase {
 
 }
 ```
-##Philosophy
+## Philosophy
 The concept of Flinkspector is to define a list of input for each input of a transformation and specify expectations for each endpoint.
 
 The best tactic for testing a Flink job, with Flinkspector, is to divide the whole processing logic of the job into smaller processing steps. Do this by bundling multiple transformations into a method.  
@@ -36,7 +36,7 @@ You will be rewarded with the opportunity to incrementally test processing steps
 > enables you to test them. Test all functions you've written using separate unit tests.
 
 
-##Documentation
+## Documentation
 
 * ####[Defining Input](Defining-Input)
 
