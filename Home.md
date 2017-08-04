@@ -42,7 +42,7 @@ You will be rewarded with the opportunity to incrementally test processing steps
 
 * [Using Matchers](Using-Matchers)
 
-    * [**ExpectedOutput Matcher**](ExpectedOutput-Matcher)
+    * [**ExpectedRecords Matcher**](ExpectedRecords-Matcher)
 
     * [**MatchTuples Matcher**](MatchTuples-Matcher)
 
