@@ -48,7 +48,7 @@ new MatchTuples<Tuple2<String, Integer>>("name", "value")
 	.anyOfThem().onEachRecord();
 ```
 The full documentation of this matcher can be found here: [MatchTuples matcher](MatchTuples-Matcher).
-If you're output is not in tuple form but you like to use this matcher check out: [output translation](). 
+If you're output is not in tuple form but you like to use this matcher check out: [Input Output Translation](Input-Output-Translation). 
 
 ## Combining matchers
 `ExpectedRecords` and `MatchTuples` both produce a hamcrest matcher, so you can utilize hamcrest's library to combine these matchers with another:
