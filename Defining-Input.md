@@ -8,7 +8,7 @@ DataStream<String> dataStream =
 			createTestDataStream(asList("fritz", "peter", "hans"));
 ```
 ## Using InputBuilder
-To specify `Input` for tests you can use the [`InputBuilder`](/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/org/flinkspector/core/input/InputBuilder.java):
+To specify `Input` for tests you can use the [`InputBuilder`](/ottogroup/flink-spector/blob/master/flinkspector-core/src/main/java/io/flinkspector/core/input/InputBuilder.java):
 
 ```java
 Input<Tuple2<String,Integer>> input = InputBuilder
@@ -47,7 +47,7 @@ Note: that you have to call `.close();` at the end to convert the `SourceBuilder
 
 To provide the possibility to test streaming data flows that use windowing the framework sets the `TimeCharacteristic`, of the wrapped `StreamExecutionEnvironment`, to `EventTime`. The `ParallelFromStreamRecordsFunction` utilized in the background is emitting a `DataStream` with timestamps and watermarks in order to test long running windows in the matter of a few seconds. 
 
-To use this feature you have to create `EventTimeInput` using the [`EventTimeInputBuilder`](/ottogroup/flink-spector/blob/master/flinkspector-datastream/src/main/java/org/flinkspector/datastream/input/EventTimeInputBuilder.java):
+To use this feature you have to create `EventTimeInput` using the [`EventTimeInputBuilder`](/ottogroup/flink-spector/blob/master/flinkspector-datastream/src/main/java/io/flinkspector/datastream/input/EventTimeInputBuilder.java):
 ```java
 EventTimeInput<Tuple2<Integer, String>> etInput =
 		EventTimeInputBuilder.startWith(Tuple2.of(1, "fritz"))
