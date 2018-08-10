@@ -1,6 +1,6 @@
 Setting up Tests with Flinkspector using `TestBase` or `StreamTestBase` bases is easy:
 ```java
-class Test extends StreamTestBase {
+class Test extends DataStreamTestBase {
 
     @org.junit.Test
     public myTest() {
